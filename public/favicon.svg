@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#4B0A16" />
+      <stop offset="100%" stop-color="#080609" />
+    </radialGradient>
+    <linearGradient id="roseGrad" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F29AAE" />
+      <stop offset="45%" stop-color="#E3294F" />
+      <stop offset="100%" stop-color="#A91632" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#bg)" />
+  <path d="M32 52C32 52 13 39.2 13 24.4C13 17.6 18.2 12.5 24.6 12.5C28.3 12.5 30.8 14.3 32 16.9C33.2 14.3 35.7 12.5 39.4 12.5C45.8 12.5 51 17.6 51 24.4C51 39.2 32 52 32 52Z" fill="url(#roseGrad)" stroke="#D9B77A" stroke-opacity="0.7" stroke-width="1.5" />
+</svg>

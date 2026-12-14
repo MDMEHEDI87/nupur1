@@ -1,0 +1,192 @@
+/* ==========================================================================
+   Garden Animations & Keyframes — GPU-Composited Only (transform & opacity)
+   ========================================================================== */
+
+@keyframes fogDriftSlow {
+  0% {
+    transform: translate3d(-2%, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(3%, -2%, 0) scale(1.06);
+    opacity: 0.92;
+  }
+}
+
+@keyframes fogDriftReverse {
+  0% {
+    transform: translate3d(2%, 0, 0) scale(1.02);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-3%, 2%, 0) scale(1.08);
+    opacity: 0.8;
+  }
+}
+
+@keyframes beamSweep {
+  0%, 100% {
+    transform: translateX(-52%) rotate(-17deg);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translateX(-46%) rotate(-12deg);
+    opacity: 0.74;
+  }
+}
+
+@keyframes butterflyWingLeft {
+  0%, 100% {
+    transform: scaleX(1) skewY(0deg);
+  }
+  50% {
+    transform: scaleX(0.32) skewY(6deg);
+  }
+}
+
+@keyframes butterflyWingRight {
+  0%, 100% {
+    transform: scaleX(1) skewY(0deg);
+  }
+  50% {
+    transform: scaleX(0.32) skewY(-6deg);
+  }
+}
+
+@keyframes butterflyGlide {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(18px, -22px, 0) rotate(5deg);
+  }
+  100% {
+    transform: translate3d(-10px, -8px, 0) rotate(-3deg);
+  }
+}
+
+@keyframes btnSheenSweep {
+  0% {
+    left: -90%;
+  }
+  100% {
+    left: 145%;
+  }
+}
+
+@keyframes touchRippleExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes bgTapRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0;
+  }
+}
+
+@keyframes fallPetal {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.78);
+  }
+  86% {
+    opacity: var(--petal-opacity, 0.68);
+  }
+  100% {
+    transform: translate3d(var(--petal-drift, 36px), 112vh, 0) rotate(var(--petal-rot, 190deg));
+    opacity: 0;
+  }
+}
+
+@keyframes portalSpinSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.butterfly-wing-l {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: butterflyWingLeft var(--flap-speed, 0.44s) ease-in-out infinite;
+}
+
+.butterfly-wing-r {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: butterflyWingRight var(--flap-speed, 0.44s) ease-in-out infinite;
+}
+
+.garden-butterfly {
+  position: absolute;
+  will-change: transform;
+  animation: butterflyGlide var(--glide-dur, 12s) ease-in-out infinite alternate;
+  animation-delay: var(--glide-delay, 0s);
+}
+
+.floating-petal-node {
+  position: absolute;
+  top: -40px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: fallPetal var(--petal-duration, 11s) linear infinite;
+  animation-delay: var(--petal-delay, 0s);
+}
+
+.portal-ring-cw {
+  animation: portalSpinSlow 28s linear infinite;
+  will-change: transform;
+}
+
+.bg-touch-ripple {
+  position: fixed;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 183, 122, 0.56);
+  background: radial-gradient(
+    circle,
+    rgba(227, 41, 79, 0.24) 0%,
+    rgba(242, 154, 174, 0.12) 55%,
+    transparent 75%
+  );
+  pointer-events: none;
+  z-index: 4;
+  animation: bgTapRipple 720ms var(--ease-cinematic) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fog-bank--burgundy,
+  .fog-bank--crimson,
+  .moonlight-beam,
+  .butterfly-wing-l,
+  .butterfly-wing-r,
+  .garden-butterfly,
+  .floating-petal-node,
+  .portal-ring-cw,
+  .lg-btn.is-sweeping::after {
+    animation: none !important;
+  }
+
+  .floating-petal-node,
+  .bg-touch-ripple {
+    display: none !important;
+  }
+}
